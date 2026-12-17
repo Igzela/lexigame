@@ -1,0 +1,237 @@
+{
+  "fixture_id": "typewriter_seq_03",
+  "image_file": "typewriter_seq_03.png",
+  "image_dimensions": {
+    "w": 1280,
+    "h": 720
+  },
+  "source_mode": "subtitle_watch",
+  "roi_px": {
+    "x": 180,
+    "y": 540,
+    "w": 920,
+    "h": 118
+  },
+  "roi_norm": {
+    "x": 0.140625,
+    "y": 0.75,
+    "w": 0.71875,
+    "h": 0.163889
+  },
+  "text": "The ancient dragon awakens from its slumber.",
+  "sentences": [
+    {
+      "sentence_id": 0,
+      "text": "The ancient dragon awakens from its slumber.",
+      "word_range": [
+        0,
+        6
+      ]
+    }
+  ],
+  "words": [
+    {
+      "reading_index": 0,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "The",
+      "clean_text": "The",
+      "char_start": 0,
+      "char_end": 3,
+      "bbox_px": {
+        "x": 212,
+        "y": 589,
+        "w": 52,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.165625,
+        "y": 0.818056,
+        "w": 0.040625,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.034783,
+        "y": 0.415254,
+        "w": 0.056522,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 1,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "ancient",
+      "clean_text": "ancient",
+      "char_start": 4,
+      "char_end": 11,
+      "bbox_px": {
+        "x": 271,
+        "y": 589,
+        "w": 105,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.211719,
+        "y": 0.818056,
+        "w": 0.082031,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.098913,
+        "y": 0.415254,
+        "w": 0.11413,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 2,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "dragon",
+      "clean_text": "dragon",
+      "char_start": 12,
+      "char_end": 18,
+      "bbox_px": {
+        "x": 382,
+        "y": 589,
+        "w": 99,
+        "h": 27
+      },
+      "bbox_norm": {
+        "x": 0.298438,
+        "y": 0.818056,
+        "w": 0.077344,
+        "h": 0.0375
+      },
+      "bbox_roi_norm": {
+        "x": 0.219565,
+        "y": 0.415254,
+        "w": 0.107609,
+        "h": 0.228814
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 3,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "awakens",
+      "clean_text": "awakens",
+      "char_start": 19,
+      "char_end": 26,
+      "bbox_px": {
+        "x": 487,
+        "y": 589,
+        "w": 122,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.380469,
+        "y": 0.818056,
+        "w": 0.095312,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.333696,
+        "y": 0.415254,
+        "w": 0.132609,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 4,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "from",
+      "clean_text": "from",
+      "char_start": 27,
+      "char_end": 31,
+      "bbox_px": {
+        "x": 615,
+        "y": 589,
+        "w": 70,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.480469,
+        "y": 0.818056,
+        "w": 0.054688,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.472826,
+        "y": 0.415254,
+        "w": 0.076087,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 5,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "its",
+      "clean_text": "its",
+      "char_start": 32,
+      "char_end": 35,
+      "bbox_px": {
+        "x": 692,
+        "y": 589,
+        "w": 34,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.540625,
+        "y": 0.818056,
+        "w": 0.026562,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.556522,
+        "y": 0.415254,
+        "w": 0.036957,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 6,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "slumber.",
+      "clean_text": "slumber",
+      "char_start": 36,
+      "char_end": 43,
+      "bbox_px": {
+        "x": 732,
+        "y": 589,
+        "w": 120,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.571875,
+        "y": 0.818056,
+        "w": 0.09375,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.6,
+        "y": 0.415254,
+        "w": 0.130435,
+        "h": 0.177966
+      },
+      "joined_from_hyphen": false
+    }
+  ],
+  "timestamp_ms": 1360,
+  "sequence_id": "typewriter_seq",
+  "sequence_index": 2,
+  "is_stream_update": true,
+  "replaces_fixture_id": "typewriter_seq_02",
+  "dhash_hex": "010139a9e9c90101",
+  "stroke_density": 0.195351
+}

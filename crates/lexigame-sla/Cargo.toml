@@ -1,0 +1,20 @@
+[package]
+name = "lexigame-sla"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "SLA engine: FSRS-5 scheduler, 1PL Zipf IRT calibration, 4-stage lore filter, SQLite WAL storage & media"
+
+[dependencies]
+fsrs.workspace = true
+image.workspace = true
+lexigame-types.workspace = true
+parking_lot.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+strsim.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

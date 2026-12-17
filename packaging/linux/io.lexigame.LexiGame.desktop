@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LexiGame
+GenericName=Game English Learning Companion
+GenericName[zh_CN]=游戏英语学习伴侣
+Comment=Zero-touch floating English learning companion for games with offline OCR, clause scaffolding, and FSRS-5 review
+Comment[zh_CN]=零注入防作弊游戏英语悬浮伴侣：支持离线 OCR、句式拆解与 FSRS-5 记忆复习
+Exec=lexigame-launch.sh %u
+Icon=io.lexigame.LexiGame
+Terminal=false
+Categories=Education;Languages;
+Keywords=English;Game;OCR;Dictionary;FSRS;Learning;Overlay;
+StartupNotify=false
+StartupWMClass=io.lexigame.LexiGame
+SingleMainWindow=true

@@ -1,0 +1,42 @@
+LexiGame Windows Runtime, WebP & MSVC Notes
+===========================================
+
+1. Data & Media Directory Layout (%LOCALAPPDATA%\LexiGame\)
+------------------------------------------------------------
+All user data, SQLite databases, and media caches live under:
+  %LOCALAPPDATA%\LexiGame\
+    - lexigame.db                         User FSRS-5 database, IRT calibration, and lore overrides
+    - lexicon.db                          Read-only offline dictionary & inflection database
+    - media\screenshots\<xx>\<sha256>.webp  Game ROI crops (WebP, max 1280x720)
+    - media\audio\<voice>\<sha256>.opus     Cached TTS audio clips
+    - models\                             Downloaded PP-OCR ONNX models & onnxruntime.dll
+
+2. WebP Codec & Image Encoding Notes
+------------------------------------
+- LexiGame encodes captured game subtitle/tooltip screenshots as WebP directly
+  inside the Rust binary (via the pure-Rust/static `image` WebP encoder), so no
+  external Windows Store WebP Image Extension is required at runtime.
+
+3. MSVC C++ Runtime & ONNX Runtime Notes
+----------------------------------------
+- The LexiGame executable is built against x86_64-pc-windows-msvc.
+- Prebuilt ONNX Runtime (`onnxruntime.dll`) downloaded by
+  `scripts\fetch_ocr_models.py` requires the Microsoft Visual C++ 2015-2022
+  Redistributable (x64): https://aka.ms/vs/17/release/vc_redist.x64.exe
+  (Most gaming PCs with Steam/Epic/DirectX runtimes already have this installed.)
+- If `onnxruntime.dll` is absent, Windows 10/11 users can still use the
+  built-in `Windows.Media.Ocr` fast path when the Windows English OCR language
+  feature is installed, or run `python scripts\fetch_ocr_models.py` to fetch
+  PP-OCR ONNX weights + ONNX Runtime.
+
+4. Anti-Cheat, Borderless Windowed & Elevated Games
+---------------------------------------------------
+- LexiGame performs zero DLL injection, zero swapchain hooks, zero memory
+  reads, and zero WH_KEYBOARD_LL hooks.
+- Run games in Borderless Windowed mode (with Windows 11 "Optimizations for
+  windowed games" enabled) for native-like latency and overlay visibility.
+- Do NOT run games "As Administrator" unless necessary: Windows UIPI blocks
+  global RegisterHotKey chords from reaching an unelevated LexiGame window
+  while an elevated game has focus.
+- For Riot Vanguard titles (Valorant / League of Legends), use Second Monitor
+  Mode or Hotkey Freeze-Snip fallback if Vanguard suppresses topmost overlays.

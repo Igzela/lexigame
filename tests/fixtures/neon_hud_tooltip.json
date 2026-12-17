@@ -1,0 +1,845 @@
+{
+  "fixture_id": "neon_hud_tooltip",
+  "image_file": "neon_hud_tooltip.png",
+  "image_dimensions": {
+    "w": 1280,
+    "h": 720
+  },
+  "source_mode": "screen_snip",
+  "roi_px": {
+    "x": 320,
+    "y": 175,
+    "w": 680,
+    "h": 250
+  },
+  "roi_norm": {
+    "x": 0.25,
+    "y": 0.243056,
+    "w": 0.53125,
+    "h": 0.347222
+  },
+  "text": "AEGIS COUNTER: RUNE ARTIFACT Parry grants +25% Poise Damage on cooldown. Stamina cost: 18, Cooldown: 4.5s, Crit Proc: +12% Stacks up to 3x when dodging within 120ms iframes.",
+  "sentences": [
+    {
+      "sentence_id": 0,
+      "text": "AEGIS COUNTER: RUNE ARTIFACT",
+      "word_range": [
+        0,
+        3
+      ]
+    },
+    {
+      "sentence_id": 1,
+      "text": "Parry grants +25% Poise Damage on cooldown.",
+      "word_range": [
+        4,
+        10
+      ]
+    },
+    {
+      "sentence_id": 2,
+      "text": "Stamina cost: 18, Cooldown: 4.5s, Crit Proc: +12%",
+      "word_range": [
+        11,
+        18
+      ]
+    },
+    {
+      "sentence_id": 3,
+      "text": "Stacks up to 3x when dodging within 120ms iframes.",
+      "word_range": [
+        19,
+        27
+      ]
+    }
+  ],
+  "words": [
+    {
+      "reading_index": 0,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "AEGIS",
+      "clean_text": "AEGIS",
+      "char_start": 0,
+      "char_end": 5,
+      "bbox_px": {
+        "x": 346,
+        "y": 205,
+        "w": 69,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.270313,
+        "y": 0.284722,
+        "w": 0.053906,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.038235,
+        "y": 0.12,
+        "w": 0.101471,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 1,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "COUNTER:",
+      "clean_text": "COUNTER",
+      "char_start": 6,
+      "char_end": 13,
+      "bbox_px": {
+        "x": 420,
+        "y": 205,
+        "w": 123,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.328125,
+        "y": 0.284722,
+        "w": 0.096094,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.147059,
+        "y": 0.12,
+        "w": 0.180882,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 2,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "RUNE",
+      "clean_text": "RUNE",
+      "char_start": 15,
+      "char_end": 19,
+      "bbox_px": {
+        "x": 548,
+        "y": 205,
+        "w": 68,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.428125,
+        "y": 0.284722,
+        "w": 0.053125,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.335294,
+        "y": 0.12,
+        "w": 0.1,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 3,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "ARTIFACT",
+      "clean_text": "ARTIFACT",
+      "char_start": 20,
+      "char_end": 28,
+      "bbox_px": {
+        "x": 621,
+        "y": 205,
+        "w": 113,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.485156,
+        "y": 0.284722,
+        "w": 0.088281,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.442647,
+        "y": 0.12,
+        "w": 0.166176,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 4,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "Parry",
+      "clean_text": "Parry",
+      "char_start": 0,
+      "char_end": 5,
+      "bbox_px": {
+        "x": 346,
+        "y": 262,
+        "w": 57,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.270313,
+        "y": 0.363889,
+        "w": 0.044531,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.038235,
+        "y": 0.348,
+        "w": 0.083824,
+        "h": 0.084
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 5,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "grants",
+      "clean_text": "grants",
+      "char_start": 6,
+      "char_end": 12,
+      "bbox_px": {
+        "x": 408,
+        "y": 263,
+        "w": 68,
+        "h": 20
+      },
+      "bbox_norm": {
+        "x": 0.31875,
+        "y": 0.365278,
+        "w": 0.053125,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.129412,
+        "y": 0.352,
+        "w": 0.1,
+        "h": 0.08
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 6,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "+25%",
+      "clean_text": "+25%",
+      "char_start": 13,
+      "char_end": 17,
+      "bbox_px": {
+        "x": 481,
+        "y": 262,
+        "w": 58,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.375781,
+        "y": 0.363889,
+        "w": 0.045312,
+        "h": 0.022222
+      },
+      "bbox_roi_norm": {
+        "x": 0.236765,
+        "y": 0.348,
+        "w": 0.085294,
+        "h": 0.064
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 7,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "Poise",
+      "clean_text": "Poise",
+      "char_start": 18,
+      "char_end": 23,
+      "bbox_px": {
+        "x": 544,
+        "y": 261,
+        "w": 57,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.425,
+        "y": 0.3625,
+        "w": 0.044531,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.329412,
+        "y": 0.344,
+        "w": 0.083824,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 8,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "Damage",
+      "clean_text": "Damage",
+      "char_start": 24,
+      "char_end": 30,
+      "bbox_px": {
+        "x": 606,
+        "y": 262,
+        "w": 89,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.473438,
+        "y": 0.363889,
+        "w": 0.069531,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.420588,
+        "y": 0.348,
+        "w": 0.130882,
+        "h": 0.084
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 9,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "on",
+      "clean_text": "on",
+      "char_start": 31,
+      "char_end": 33,
+      "bbox_px": {
+        "x": 699,
+        "y": 266,
+        "w": 28,
+        "h": 12
+      },
+      "bbox_norm": {
+        "x": 0.546094,
+        "y": 0.369444,
+        "w": 0.021875,
+        "h": 0.016667
+      },
+      "bbox_roi_norm": {
+        "x": 0.557353,
+        "y": 0.364,
+        "w": 0.041176,
+        "h": 0.048
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 10,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "cooldown.",
+      "clean_text": "cooldown",
+      "char_start": 34,
+      "char_end": 42,
+      "bbox_px": {
+        "x": 732,
+        "y": 261,
+        "w": 110,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.571875,
+        "y": 0.3625,
+        "w": 0.085938,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.605882,
+        "y": 0.344,
+        "w": 0.161765,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 11,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "Stamina",
+      "clean_text": "Stamina",
+      "char_start": 0,
+      "char_end": 7,
+      "bbox_px": {
+        "x": 346,
+        "y": 311,
+        "w": 87,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.270313,
+        "y": 0.431944,
+        "w": 0.067969,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.038235,
+        "y": 0.544,
+        "w": 0.127941,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 12,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "cost:",
+      "clean_text": "cost",
+      "char_start": 8,
+      "char_end": 12,
+      "bbox_px": {
+        "x": 439,
+        "y": 313,
+        "w": 51,
+        "h": 15
+      },
+      "bbox_norm": {
+        "x": 0.342969,
+        "y": 0.434722,
+        "w": 0.039844,
+        "h": 0.020833
+      },
+      "bbox_roi_norm": {
+        "x": 0.175,
+        "y": 0.552,
+        "w": 0.075,
+        "h": 0.06
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 13,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "18,",
+      "clean_text": "18",
+      "char_start": 14,
+      "char_end": 16,
+      "bbox_px": {
+        "x": 494,
+        "y": 312,
+        "w": 32,
+        "h": 19
+      },
+      "bbox_norm": {
+        "x": 0.385937,
+        "y": 0.433333,
+        "w": 0.025,
+        "h": 0.026389
+      },
+      "bbox_roi_norm": {
+        "x": 0.255882,
+        "y": 0.548,
+        "w": 0.047059,
+        "h": 0.076
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 14,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "Cooldown:",
+      "clean_text": "Cooldown",
+      "char_start": 18,
+      "char_end": 26,
+      "bbox_px": {
+        "x": 531,
+        "y": 311,
+        "w": 113,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.414844,
+        "y": 0.431944,
+        "w": 0.088281,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.310294,
+        "y": 0.544,
+        "w": 0.166176,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 15,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "4.5s,",
+      "clean_text": "4.5s",
+      "char_start": 28,
+      "char_end": 32,
+      "bbox_px": {
+        "x": 648,
+        "y": 312,
+        "w": 49,
+        "h": 19
+      },
+      "bbox_norm": {
+        "x": 0.50625,
+        "y": 0.433333,
+        "w": 0.038281,
+        "h": 0.026389
+      },
+      "bbox_roi_norm": {
+        "x": 0.482353,
+        "y": 0.548,
+        "w": 0.072059,
+        "h": 0.076
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 16,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "Crit",
+      "clean_text": "Crit",
+      "char_start": 34,
+      "char_end": 38,
+      "bbox_px": {
+        "x": 702,
+        "y": 311,
+        "w": 40,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.548438,
+        "y": 0.431944,
+        "w": 0.03125,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.561765,
+        "y": 0.544,
+        "w": 0.058824,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 17,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "Proc:",
+      "clean_text": "Proc",
+      "char_start": 39,
+      "char_end": 43,
+      "bbox_px": {
+        "x": 746,
+        "y": 312,
+        "w": 54,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.582812,
+        "y": 0.433333,
+        "w": 0.042188,
+        "h": 0.022222
+      },
+      "bbox_roi_norm": {
+        "x": 0.626471,
+        "y": 0.548,
+        "w": 0.079412,
+        "h": 0.064
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 18,
+      "line_index": 2,
+      "sentence_id": 2,
+      "raw_text": "+12%",
+      "clean_text": "+12%",
+      "char_start": 45,
+      "char_end": 49,
+      "bbox_px": {
+        "x": 804,
+        "y": 312,
+        "w": 58,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.628125,
+        "y": 0.433333,
+        "w": 0.045312,
+        "h": 0.022222
+      },
+      "bbox_roi_norm": {
+        "x": 0.711765,
+        "y": 0.548,
+        "w": 0.085294,
+        "h": 0.064
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 19,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "Stacks",
+      "clean_text": "Stacks",
+      "char_start": 0,
+      "char_end": 6,
+      "bbox_px": {
+        "x": 346,
+        "y": 361,
+        "w": 68,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.270313,
+        "y": 0.501389,
+        "w": 0.053125,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.038235,
+        "y": 0.744,
+        "w": 0.1,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 20,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "up",
+      "clean_text": "up",
+      "char_start": 7,
+      "char_end": 9,
+      "bbox_px": {
+        "x": 419,
+        "y": 366,
+        "w": 29,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.327344,
+        "y": 0.508333,
+        "w": 0.022656,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.145588,
+        "y": 0.764,
+        "w": 0.042647,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 21,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "to",
+      "clean_text": "to",
+      "char_start": 10,
+      "char_end": 12,
+      "bbox_px": {
+        "x": 452,
+        "y": 363,
+        "w": 23,
+        "h": 15
+      },
+      "bbox_norm": {
+        "x": 0.353125,
+        "y": 0.504167,
+        "w": 0.017969,
+        "h": 0.020833
+      },
+      "bbox_roi_norm": {
+        "x": 0.194118,
+        "y": 0.752,
+        "w": 0.033824,
+        "h": 0.06
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 22,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "3x",
+      "clean_text": "3x",
+      "char_start": 13,
+      "char_end": 15,
+      "bbox_px": {
+        "x": 480,
+        "y": 362,
+        "w": 26,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.375,
+        "y": 0.502778,
+        "w": 0.020313,
+        "h": 0.022222
+      },
+      "bbox_roi_norm": {
+        "x": 0.235294,
+        "y": 0.748,
+        "w": 0.038235,
+        "h": 0.064
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 23,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "when",
+      "clean_text": "when",
+      "char_start": 16,
+      "char_end": 20,
+      "bbox_px": {
+        "x": 510,
+        "y": 361,
+        "w": 60,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.398438,
+        "y": 0.501389,
+        "w": 0.046875,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.279412,
+        "y": 0.744,
+        "w": 0.088235,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 24,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "dodging",
+      "clean_text": "dodging",
+      "char_start": 21,
+      "char_end": 28,
+      "bbox_px": {
+        "x": 575,
+        "y": 361,
+        "w": 86,
+        "h": 22
+      },
+      "bbox_norm": {
+        "x": 0.449219,
+        "y": 0.501389,
+        "w": 0.067187,
+        "h": 0.030556
+      },
+      "bbox_roi_norm": {
+        "x": 0.375,
+        "y": 0.744,
+        "w": 0.126471,
+        "h": 0.088
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 25,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "within",
+      "clean_text": "within",
+      "char_start": 29,
+      "char_end": 35,
+      "bbox_px": {
+        "x": 666,
+        "y": 361,
+        "w": 68,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.520312,
+        "y": 0.501389,
+        "w": 0.053125,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.508824,
+        "y": 0.744,
+        "w": 0.1,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 26,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "120ms",
+      "clean_text": "120ms",
+      "char_start": 36,
+      "char_end": 41,
+      "bbox_px": {
+        "x": 738,
+        "y": 362,
+        "w": 70,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.576562,
+        "y": 0.502778,
+        "w": 0.054688,
+        "h": 0.022222
+      },
+      "bbox_roi_norm": {
+        "x": 0.614706,
+        "y": 0.748,
+        "w": 0.102941,
+        "h": 0.064
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 27,
+      "line_index": 3,
+      "sentence_id": 3,
+      "raw_text": "iframes.",
+      "clean_text": "iframes",
+      "char_start": 42,
+      "char_end": 49,
+      "bbox_px": {
+        "x": 814,
+        "y": 361,
+        "w": 87,
+        "h": 17
+      },
+      "bbox_norm": {
+        "x": 0.635938,
+        "y": 0.501389,
+        "w": 0.067969,
+        "h": 0.023611
+      },
+      "bbox_roi_norm": {
+        "x": 0.726471,
+        "y": 0.744,
+        "w": 0.127941,
+        "h": 0.068
+      },
+      "joined_from_hyphen": false
+    }
+  ],
+  "font_profile": "neon_hud_sans",
+  "required_phrase": "Parry grants +25% Poise Damage on cooldown",
+  "notes": "Bright cyan and amber HUD tooltip testing colored max(R,G,B) luminance preservation"
+}

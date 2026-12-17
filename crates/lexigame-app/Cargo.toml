@@ -1,0 +1,42 @@
+[package]
+name = "lexigame-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Main LexiGame binary orchestrating OS overlay, capture, OCR, NLP, SLA/FSRS, and UI"
+
+[lib]
+name = "lexigame_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lexigame"
+path = "src/main.rs"
+
+[features]
+default = []
+native-audio = ["lexigame-os/native-audio"]
+
+[dependencies]
+clap.workspace = true
+egui.workspace = true
+image.workspace = true
+lexigame-nlp.workspace = true
+lexigame-ocr.workspace = true
+lexigame-os.workspace = true
+lexigame-sla.workspace = true
+lexigame-types.workspace = true
+lexigame-ui.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+softbuffer.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+lexigame-os = { workspace = true, features = ["native-audio"] }

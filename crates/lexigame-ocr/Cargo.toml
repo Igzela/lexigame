@@ -1,0 +1,28 @@
+[package]
+name = "lexigame-ocr"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "OCR pipeline, preprocessing, Sobel/dHash subtitle-watch debounce, and pixel-to-word extraction"
+
+[dependencies]
+async-trait.workspace = true
+fast_image_resize.workspace = true
+image.workspace = true
+imageproc.workspace = true
+lexigame-types.workspace = true
+ndarray.workspace = true
+ort.workspace = true
+parking_lot.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+strsim.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true

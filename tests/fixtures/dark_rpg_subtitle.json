@@ -1,0 +1,492 @@
+{
+  "fixture_id": "dark_rpg_subtitle",
+  "image_file": "dark_rpg_subtitle.png",
+  "image_dimensions": {
+    "w": 1280,
+    "h": 720
+  },
+  "source_mode": "subtitle_watch",
+  "roi_px": {
+    "x": 140,
+    "y": 520,
+    "w": 1000,
+    "h": 148
+  },
+  "roi_norm": {
+    "x": 0.109375,
+    "y": 0.722222,
+    "w": 0.78125,
+    "h": 0.205556
+  },
+  "text": "You've crossed the ancient threshold where oaths aren't merely spoken; they're wrought in ashes. Don't falter!",
+  "sentences": [
+    {
+      "sentence_id": 0,
+      "text": "You've crossed the ancient threshold where oaths aren't merely spoken; they're wrought in ashes.",
+      "word_range": [
+        0,
+        13
+      ]
+    },
+    {
+      "sentence_id": 1,
+      "text": "Don't falter!",
+      "word_range": [
+        14,
+        15
+      ]
+    }
+  ],
+  "words": [
+    {
+      "reading_index": 0,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "You've",
+      "clean_text": "You've",
+      "char_start": 0,
+      "char_end": 6,
+      "bbox_px": {
+        "x": 179,
+        "y": 562,
+        "w": 93,
+        "h": 20
+      },
+      "bbox_norm": {
+        "x": 0.139844,
+        "y": 0.780556,
+        "w": 0.072656,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.039,
+        "y": 0.283784,
+        "w": 0.093,
+        "h": 0.135135
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 1,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "crossed",
+      "clean_text": "crossed",
+      "char_start": 7,
+      "char_end": 14,
+      "bbox_px": {
+        "x": 278,
+        "y": 561,
+        "w": 106,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.217188,
+        "y": 0.779167,
+        "w": 0.082812,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.138,
+        "y": 0.277027,
+        "w": 0.106,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 2,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "the",
+      "clean_text": "the",
+      "char_start": 15,
+      "char_end": 18,
+      "bbox_px": {
+        "x": 391,
+        "y": 561,
+        "w": 46,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.305469,
+        "y": 0.779167,
+        "w": 0.035937,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.251,
+        "y": 0.277027,
+        "w": 0.046,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 3,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "ancient",
+      "clean_text": "ancient",
+      "char_start": 19,
+      "char_end": 26,
+      "bbox_px": {
+        "x": 443,
+        "y": 561,
+        "w": 105,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.346094,
+        "y": 0.779167,
+        "w": 0.082031,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.303,
+        "y": 0.277027,
+        "w": 0.105,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 4,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "threshold",
+      "clean_text": "threshold",
+      "char_start": 27,
+      "char_end": 36,
+      "bbox_px": {
+        "x": 554,
+        "y": 561,
+        "w": 136,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.432812,
+        "y": 0.779167,
+        "w": 0.10625,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.414,
+        "y": 0.277027,
+        "w": 0.136,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 5,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "where",
+      "clean_text": "where",
+      "char_start": 37,
+      "char_end": 42,
+      "bbox_px": {
+        "x": 694,
+        "y": 561,
+        "w": 90,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.542188,
+        "y": 0.779167,
+        "w": 0.070312,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.554,
+        "y": 0.277027,
+        "w": 0.09,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 6,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "oaths",
+      "clean_text": "oaths",
+      "char_start": 43,
+      "char_end": 48,
+      "bbox_px": {
+        "x": 790,
+        "y": 561,
+        "w": 76,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.617188,
+        "y": 0.779167,
+        "w": 0.059375,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.65,
+        "y": 0.277027,
+        "w": 0.076,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 7,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "aren't",
+      "clean_text": "aren't",
+      "char_start": 49,
+      "char_end": 55,
+      "bbox_px": {
+        "x": 873,
+        "y": 562,
+        "w": 83,
+        "h": 20
+      },
+      "bbox_norm": {
+        "x": 0.682031,
+        "y": 0.780556,
+        "w": 0.064844,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.733,
+        "y": 0.283784,
+        "w": 0.083,
+        "h": 0.135135
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 8,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "merely",
+      "clean_text": "merely",
+      "char_start": 56,
+      "char_end": 62,
+      "bbox_px": {
+        "x": 180,
+        "y": 611,
+        "w": 99,
+        "h": 27
+      },
+      "bbox_norm": {
+        "x": 0.140625,
+        "y": 0.848611,
+        "w": 0.077344,
+        "h": 0.0375
+      },
+      "bbox_roi_norm": {
+        "x": 0.04,
+        "y": 0.614865,
+        "w": 0.099,
+        "h": 0.182432
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 9,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "spoken;",
+      "clean_text": "spoken",
+      "char_start": 63,
+      "char_end": 69,
+      "bbox_px": {
+        "x": 285,
+        "y": 611,
+        "w": 108,
+        "h": 27
+      },
+      "bbox_norm": {
+        "x": 0.222656,
+        "y": 0.848611,
+        "w": 0.084375,
+        "h": 0.0375
+      },
+      "bbox_roi_norm": {
+        "x": 0.145,
+        "y": 0.614865,
+        "w": 0.108,
+        "h": 0.182432
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 10,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "they're",
+      "clean_text": "they're",
+      "char_start": 71,
+      "char_end": 78,
+      "bbox_px": {
+        "x": 399,
+        "y": 611,
+        "w": 99,
+        "h": 27
+      },
+      "bbox_norm": {
+        "x": 0.311719,
+        "y": 0.848611,
+        "w": 0.077344,
+        "h": 0.0375
+      },
+      "bbox_roi_norm": {
+        "x": 0.259,
+        "y": 0.614865,
+        "w": 0.099,
+        "h": 0.182432
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 11,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "wrought",
+      "clean_text": "wrought",
+      "char_start": 79,
+      "char_end": 86,
+      "bbox_px": {
+        "x": 503,
+        "y": 611,
+        "w": 120,
+        "h": 27
+      },
+      "bbox_norm": {
+        "x": 0.392969,
+        "y": 0.848611,
+        "w": 0.09375,
+        "h": 0.0375
+      },
+      "bbox_roi_norm": {
+        "x": 0.363,
+        "y": 0.614865,
+        "w": 0.12,
+        "h": 0.182432
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 12,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "in",
+      "clean_text": "in",
+      "char_start": 87,
+      "char_end": 89,
+      "bbox_px": {
+        "x": 629,
+        "y": 611,
+        "w": 29,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.491406,
+        "y": 0.848611,
+        "w": 0.022656,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.489,
+        "y": 0.614865,
+        "w": 0.029,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 13,
+      "line_index": 1,
+      "sentence_id": 0,
+      "raw_text": "ashes.",
+      "clean_text": "ashes",
+      "char_start": 90,
+      "char_end": 95,
+      "bbox_px": {
+        "x": 664,
+        "y": 611,
+        "w": 85,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.51875,
+        "y": 0.848611,
+        "w": 0.066406,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.524,
+        "y": 0.614865,
+        "w": 0.085,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 14,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "Don't",
+      "clean_text": "Don't",
+      "char_start": 0,
+      "char_end": 5,
+      "bbox_px": {
+        "x": 756,
+        "y": 612,
+        "w": 75,
+        "h": 20
+      },
+      "bbox_norm": {
+        "x": 0.590625,
+        "y": 0.85,
+        "w": 0.058594,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.616,
+        "y": 0.621622,
+        "w": 0.075,
+        "h": 0.135135
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 15,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "falter!",
+      "clean_text": "falter",
+      "char_start": 6,
+      "char_end": 12,
+      "bbox_px": {
+        "x": 837,
+        "y": 611,
+        "w": 88,
+        "h": 21
+      },
+      "bbox_norm": {
+        "x": 0.653906,
+        "y": 0.848611,
+        "w": 0.06875,
+        "h": 0.029167
+      },
+      "bbox_roi_norm": {
+        "x": 0.697,
+        "y": 0.614865,
+        "w": 0.088,
+        "h": 0.141892
+      },
+      "joined_from_hyphen": false
+    }
+  ],
+  "font_profile": "serif_antialiased",
+  "notes": "Translucent dark RPG subtitle box over textured stone/torch scene"
+}

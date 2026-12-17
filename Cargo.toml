@@ -1,0 +1,107 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lexigame-types",
+    "crates/lexigame-os",
+    "crates/lexigame-ocr",
+    "crates/lexigame-nlp",
+    "crates/lexigame-sla",
+    "crates/lexigame-ui",
+    "crates/lexigame-ctl",
+    "crates/lexigame-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/lexigame/lexigame"
+authors = ["LexiGame Contributors"]
+
+[workspace.dependencies]
+# Internal crates
+lexigame-types = { path = "crates/lexigame-types" }
+lexigame-os = { path = "crates/lexigame-os" }
+lexigame-ocr = { path = "crates/lexigame-ocr" }
+lexigame-nlp = { path = "crates/lexigame-nlp" }
+lexigame-sla = { path = "crates/lexigame-sla" }
+lexigame-ui = { path = "crates/lexigame-ui" }
+
+# Core / Async / Error / Serialization / CLI
+async-trait = "0.1"
+clap = { version = "4.6", features = ["derive"] }
+dirs = "6.0"
+parking_lot = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+strsim = "0.11"
+thiserror = "2.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "net", "process", "io-util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+uuid = { version = "1.23", features = ["v4", "serde"] }
+
+# Linux OS / Wayland / X11 / Portals (pure Rust, zero openssl-sys/bindgen/gtk3)
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast", "global_shortcuts", "screenshot", "wayland"] }
+raw-window-handle = "0.6"
+smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop", "xkbcommon"] }
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "shm", "xfixes", "xinput", "randr", "shape", "render"] }
+zbus = { version = "6.6", default-features = false, features = ["tokio", "proxy"] }
+
+# Native CPU UI & Pure-Rust Font Loading
+ab_glyph = "0.2"
+egui = { version = "0.38", features = ["default_fonts", "serde"] }
+fontdb = "0.24"
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"] }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+
+# OCR & Image Processing (ort load-dynamic avoids libclang/download-binaries; image webp is pure Rust)
+fast_image_resize = { version = "6.2", features = ["image", "rayon"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "rayon"] }
+imageproc = { version = "0.27", default-features = false, features = ["rayon", "fft"] }
+ndarray = "0.17"
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["load-dynamic", "ndarray", "tracing"] }
+
+# NLP, Lexicon & Translation (rusqlite bundled via gcc; reqwest rustls-tls uses ring, zero openssl-sys)
+aho-corasick = "1.1"
+fst = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "blocking"] }
+rusqlite = { version = "0.40", features = ["bundled", "serde_json"] }
+
+# SLA & FSRS-5
+fsrs = "7.0"
+
+# Audio (gated behind feature `native-audio` on Linux so default build needs zero alsa-sys)
+cpal = "0.18"
+rodio = { version = "0.23", default-features = false, features = ["playback", "wav", "vorbis"] }
+
+# Windows Native Win32 / WinRT (used strictly under [target.'cfg(windows)'.dependencies])
+windows = { version = "0.101", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Foundation_Metadata",
+    "Globalization",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Graphics_Imaging",
+    "Media_Core",
+    "Media_Ocr",
+    "Media_SpeechSynthesis",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

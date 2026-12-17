@@ -1,0 +1,21 @@
+[package]
+name = "lexigame-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure-Rust egui + tiny-skia floating side companion dock, TokenFlow selection, Learning Drawer, and Cloze review"
+
+[dependencies]
+ab_glyph.workspace = true
+egui.workspace = true
+fontdb.workspace = true
+image.workspace = true
+lexigame-types.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+uuid.workspace = true

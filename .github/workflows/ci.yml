@@ -1,0 +1,274 @@
+name: CI and Release
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  linux-x86_64:
+    name: Linux x86_64 (Build, Test, Tarball & AppImage)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.1.0-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Linux Wayland/X11/GStreamer dependencies (ADR-001 zero-WebKit/zero-ALSA)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libx11-dev \
+            libxcb1-dev \
+            libxcb-shm0-dev \
+            libxcb-xfixes0-dev \
+            libxcb-shape0-dev \
+            libxcb-randr0-dev \
+            libxcb-xinput-dev \
+            libfontconfig1-dev \
+            libfreetype6-dev \
+            libglib2.0-dev \
+            python3-gi \
+            gir1.2-gstreamer-1.0 \
+            gir1.2-gst-plugins-base-1.0 \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good \
+            gstreamer1.0-pipewire \
+            desktop-file-utils \
+            libxml2-utils \
+            curl \
+            ca-certificates
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Validate packaging metadata (desktop, shell, Windows manifest)
+        run: |
+          desktop-file-validate packaging/linux/io.lexigame.LexiGame.desktop
+          bash -n packaging/linux/lexigame-launch.sh
+          bash -n packaging/linux/package-linux.sh
+          xmllint --noout packaging/windows/lexigame.manifest
+
+      - name: Build and self-test offline lexicon.db
+        run: |
+          python3 scripts/build_lexicon.py --output data/lexicon.db
+          python3 scripts/build_lexicon.py --self-test
+
+      - name: Self-test PipeWire GStreamer bridge (videotestsrc) & OCR model script
+        run: |
+          /usr/bin/python3 helpers/pw_screencast_bridge.py --self-test
+          python3 scripts/fetch_ocr_models.py --dry-run
+
+      - name: Check formatting and clippy lints
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets
+
+      - name: Run workspace unit & integration tests
+        run: cargo test --workspace
+
+      - name: Build release binaries
+        run: cargo build --release --workspace
+
+      - name: Fetch appimagetool
+        run: |
+          mkdir -p .tools
+          curl -fsSL -o .tools/appimagetool.AppImage \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x .tools/appimagetool.AppImage
+
+      - name: Package Linux tarball and AppImage
+        run: |
+          chmod +x packaging/linux/lexigame-launch.sh packaging/linux/package-linux.sh helpers/pw_screencast_bridge.py
+          packaging/linux/package-linux.sh \
+            --version "${{ steps.version.outputs.version }}" \
+            --bin-dir target/release \
+            --out-dir dist \
+            --appimagetool .tools/appimagetool.AppImage
+          (cd dist && sha256sum *.tar.gz *.AppImage > SHA256SUMS-linux.txt)
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexigame-linux-x86_64
+          path: |
+            dist/*.tar.gz
+            dist/*.AppImage
+            dist/SHA256SUMS-linux.txt
+
+  windows-x86_64:
+    name: Windows x86_64 (MSVC, WASAPI native-audio, NSIS & Portable ZIP)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.ref }}".StartsWith("refs/tags/v")) {
+            $ver = "${{ github.ref }}".Substring("refs/tags/v".Length)
+          } else {
+            $ver = "0.1.0-${{ github.sha }}".Substring(0, 13)
+          }
+          "version=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Rust toolchain (x86_64-pc-windows-msvc)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build and self-test offline lexicon.db
+        run: |
+          python scripts/build_lexicon.py --output data/lexicon.db
+          python scripts/build_lexicon.py --self-test
+          python scripts/fetch_ocr_models.py --dry-run
+
+      - name: Run Windows workspace tests (including native-audio WASAPI & Win32 checks)
+        shell: pwsh
+        run: |
+          cargo clippy --workspace --all-targets
+          cargo test --workspace
+          cargo test -p lexigame-os --features native-audio
+          cargo check -p lexigame-app --features native-audio
+
+      - name: Build release binaries
+        run: cargo build --release --workspace --target x86_64-pc-windows-msvc
+
+      - name: Embed Windows DPI & OS compatibility manifest (fallback via mt.exe if needed)
+        shell: pwsh
+        run: |
+          $binDir = "target/x86_64-pc-windows-msvc/release"
+          $appExe = if (Test-Path "$binDir/lexigame.exe") { "$binDir/lexigame.exe" } else { "$binDir/lexigame-app.exe" }
+          $mt = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\mt.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+          if ($mt) {
+            & $mt.FullName -nologo -manifest "packaging/windows/lexigame.manifest" "-outputresource:$appExe;#1"
+          } else {
+            Copy-Item "packaging/windows/lexigame.manifest" "$appExe.manifest"
+          }
+
+      - name: Stage Windows portable ZIP
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.version }}"
+          $binDir = "target/x86_64-pc-windows-msvc/release"
+          $appExeName = if (Test-Path "$binDir/lexigame.exe") { "lexigame.exe" } else { "lexigame-app.exe" }
+          $stage = "dist/lexigame-$ver-windows-x86_64-portable"
+          New-Item -ItemType Directory -Force -Path "$stage/data", "$stage/scripts", "$stage/docs" | Out-Null
+
+          Copy-Item "$binDir/$appExeName" "$stage/"
+          if (Test-Path "$binDir/lexigame-ctl.exe") { Copy-Item "$binDir/lexigame-ctl.exe" "$stage/" }
+          if (Test-Path "$binDir/$appExeName.manifest") { Copy-Item "$binDir/$appExeName.manifest" "$stage/" }
+          Copy-Item "data/lexicon.db" "$stage/data/"
+          Copy-Item "scripts/fetch_ocr_models.py" "$stage/scripts/"
+          Copy-Item "packaging/windows/RUNTIME_NOTES.txt" "$stage/"
+          Copy-Item "README.md" "$stage/"
+          Copy-Item "THIRD_PARTY_NOTICES.md" "$stage/"
+          Copy-Item "docs/BUILD_AND_COMPATIBILITY.md" "$stage/docs/"
+
+          Compress-Archive -Path "$stage" -DestinationPath "dist/LexiGame-$ver-windows-x86_64-portable.zip" -Force
+
+      - name: Build NSIS Windows installer (.exe)
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.version }}"
+          $binDir = "target\x86_64-pc-windows-msvc\release"
+          $appExeName = if (Test-Path "$binDir\lexigame.exe") { "lexigame.exe" } else { "lexigame-app.exe" }
+
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            $env:Path += ";C:\Program Files (x86)\NSIS"
+          }
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y
+            $env:Path += ";C:\Program Files (x86)\NSIS"
+          }
+
+          $outExe = (Resolve-Path "dist").Path + "\LexiGame-$ver-windows-x86_64-setup.exe"
+          makensis `
+            "/DVERSION=$ver" `
+            "/DAPP_BIN=$appExeName" `
+            "/DBIN_DIR=..\..\target\x86_64-pc-windows-msvc\release" `
+            "/DDATA_DIR=..\..\data" `
+            "/DROOT_DIR=..\.." `
+            "/DOUT_FILE=$outExe" `
+            "packaging/windows/installer.nsi"
+
+          Get-FileHash "dist/LexiGame-$ver-windows-x86_64-portable.zip", "dist/LexiGame-$ver-windows-x86_64-setup.exe" -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content "dist/SHA256SUMS-windows.txt"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexigame-windows-x86_64
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/SHA256SUMS-windows.txt
+
+  release:
+    name: Publish GitHub Release
+    needs: [linux-x86_64, windows-x86_64]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Consolidate SHA256SUMS
+        run: |
+          mkdir -p release-files
+          cp artifacts/lexigame-linux-x86_64/* release-files/
+          cp artifacts/lexigame-windows-x86_64/* release-files/
+          cat release-files/SHA256SUMS-linux.txt release-files/SHA256SUMS-windows.txt > release-files/SHA256SUMS.txt
+          rm -f release-files/SHA256SUMS-linux.txt release-files/SHA256SUMS-windows.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-files/*

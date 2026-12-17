@@ -1,0 +1,85 @@
+{
+  "verified_fixtures": {
+    "dark_rpg_subtitle": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 16,
+      "sentence_count": 2,
+      "source_mode": "subtitle_watch"
+    },
+    "pixel_retro_dialogue": {
+      "dims": [
+        640,
+        360
+      ],
+      "word_count": 14,
+      "sentence_count": 2,
+      "source_mode": "subtitle_watch"
+    },
+    "neon_hud_tooltip": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 28,
+      "sentence_count": 4,
+      "source_mode": "screen_snip"
+    },
+    "typewriter_seq_01": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 3,
+      "sentence_count": 1,
+      "source_mode": "subtitle_watch"
+    },
+    "typewriter_seq_02": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 4,
+      "sentence_count": 1,
+      "source_mode": "subtitle_watch"
+    },
+    "typewriter_seq_03": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 7,
+      "sentence_count": 1,
+      "source_mode": "subtitle_watch"
+    },
+    "drm_black_frame": {
+      "dims": [
+        1280,
+        720
+      ],
+      "word_count": 0,
+      "sentence_count": 0,
+      "source_mode": "subtitle_watch"
+    }
+  },
+  "typewriter_transitions": {
+    "01_to_02": {
+      "delta_edge": 0.193255,
+      "dhash_hamming": 5,
+      "prefix_of_prev_ratio": 1.0,
+      "len_growth_ratio": 0.6923
+    },
+    "02_to_03": {
+      "delta_edge": 0.271947,
+      "dhash_hamming": 5,
+      "prefix_of_prev_ratio": 1.0,
+      "len_growth_ratio": 0.5909
+    },
+    "03_jitter_control": {
+      "delta_edge": 0.001949,
+      "dhash_hamming": 0
+    }
+  }
+}

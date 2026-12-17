@@ -1,0 +1,441 @@
+{
+  "fixture_id": "pixel_retro_dialogue",
+  "image_file": "pixel_retro_dialogue.png",
+  "image_dimensions": {
+    "w": 640,
+    "h": 360
+  },
+  "source_mode": "subtitle_watch",
+  "roi_px": {
+    "x": 32,
+    "y": 228,
+    "w": 576,
+    "h": 104
+  },
+  "roi_norm": {
+    "x": 0.05,
+    "y": 0.633333,
+    "w": 0.9,
+    "h": 0.288889
+  },
+  "text": "Beware the mire ahead, traveler. Only a nimble parry can deflect the hydra's strike!",
+  "sentences": [
+    {
+      "sentence_id": 0,
+      "text": "Beware the mire ahead, traveler.",
+      "word_range": [
+        0,
+        4
+      ]
+    },
+    {
+      "sentence_id": 1,
+      "text": "Only a nimble parry can deflect the hydra's strike!",
+      "word_range": [
+        5,
+        13
+      ]
+    }
+  ],
+  "words": [
+    {
+      "reading_index": 0,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "Beware",
+      "clean_text": "Beware",
+      "char_start": 0,
+      "char_end": 6,
+      "bbox_px": {
+        "x": 52,
+        "y": 250,
+        "w": 68,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.08125,
+        "y": 0.694444,
+        "w": 0.10625,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.034722,
+        "y": 0.211538,
+        "w": 0.118056,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 1,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "the",
+      "clean_text": "the",
+      "char_start": 7,
+      "char_end": 10,
+      "bbox_px": {
+        "x": 130,
+        "y": 250,
+        "w": 32,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.203125,
+        "y": 0.694444,
+        "w": 0.05,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.170139,
+        "y": 0.211538,
+        "w": 0.055556,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 2,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "mire",
+      "clean_text": "mire",
+      "char_start": 11,
+      "char_end": 15,
+      "bbox_px": {
+        "x": 172,
+        "y": 250,
+        "w": 40,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.26875,
+        "y": 0.694444,
+        "w": 0.0625,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.243056,
+        "y": 0.211538,
+        "w": 0.069444,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 3,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "ahead,",
+      "clean_text": "ahead",
+      "char_start": 16,
+      "char_end": 21,
+      "bbox_px": {
+        "x": 222,
+        "y": 250,
+        "w": 64,
+        "h": 16
+      },
+      "bbox_norm": {
+        "x": 0.346875,
+        "y": 0.694444,
+        "w": 0.1,
+        "h": 0.044444
+      },
+      "bbox_roi_norm": {
+        "x": 0.329861,
+        "y": 0.211538,
+        "w": 0.111111,
+        "h": 0.153846
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 4,
+      "line_index": 0,
+      "sentence_id": 0,
+      "raw_text": "traveler.",
+      "clean_text": "traveler",
+      "char_start": 23,
+      "char_end": 31,
+      "bbox_px": {
+        "x": 296,
+        "y": 250,
+        "w": 90,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.4625,
+        "y": 0.694444,
+        "w": 0.140625,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.458333,
+        "y": 0.211538,
+        "w": 0.15625,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 5,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "Only",
+      "clean_text": "Only",
+      "char_start": 0,
+      "char_end": 4,
+      "bbox_px": {
+        "x": 52,
+        "y": 290,
+        "w": 42,
+        "h": 18
+      },
+      "bbox_norm": {
+        "x": 0.08125,
+        "y": 0.805556,
+        "w": 0.065625,
+        "h": 0.05
+      },
+      "bbox_roi_norm": {
+        "x": 0.034722,
+        "y": 0.596154,
+        "w": 0.072917,
+        "h": 0.173077
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 6,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "a",
+      "clean_text": "a",
+      "char_start": 5,
+      "char_end": 6,
+      "bbox_px": {
+        "x": 104,
+        "y": 294,
+        "w": 10,
+        "h": 10
+      },
+      "bbox_norm": {
+        "x": 0.1625,
+        "y": 0.816667,
+        "w": 0.015625,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.125,
+        "y": 0.634615,
+        "w": 0.017361,
+        "h": 0.096154
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 7,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "nimble",
+      "clean_text": "nimble",
+      "char_start": 7,
+      "char_end": 13,
+      "bbox_px": {
+        "x": 124,
+        "y": 290,
+        "w": 62,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.19375,
+        "y": 0.805556,
+        "w": 0.096875,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.159722,
+        "y": 0.596154,
+        "w": 0.107639,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 8,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "parry",
+      "clean_text": "parry",
+      "char_start": 14,
+      "char_end": 19,
+      "bbox_px": {
+        "x": 196,
+        "y": 294,
+        "w": 54,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.30625,
+        "y": 0.816667,
+        "w": 0.084375,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.284722,
+        "y": 0.634615,
+        "w": 0.09375,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 9,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "can",
+      "clean_text": "can",
+      "char_start": 20,
+      "char_end": 23,
+      "bbox_px": {
+        "x": 260,
+        "y": 294,
+        "w": 34,
+        "h": 10
+      },
+      "bbox_norm": {
+        "x": 0.40625,
+        "y": 0.816667,
+        "w": 0.053125,
+        "h": 0.027778
+      },
+      "bbox_roi_norm": {
+        "x": 0.395833,
+        "y": 0.634615,
+        "w": 0.059028,
+        "h": 0.096154
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 10,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "deflect",
+      "clean_text": "deflect",
+      "char_start": 24,
+      "char_end": 31,
+      "bbox_px": {
+        "x": 304,
+        "y": 290,
+        "w": 74,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.475,
+        "y": 0.805556,
+        "w": 0.115625,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.472222,
+        "y": 0.596154,
+        "w": 0.128472,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 11,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "the",
+      "clean_text": "the",
+      "char_start": 32,
+      "char_end": 35,
+      "bbox_px": {
+        "x": 388,
+        "y": 290,
+        "w": 32,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.60625,
+        "y": 0.805556,
+        "w": 0.05,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.618056,
+        "y": 0.596154,
+        "w": 0.055556,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 12,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "hydra's",
+      "clean_text": "hydra's",
+      "char_start": 36,
+      "char_end": 43,
+      "bbox_px": {
+        "x": 430,
+        "y": 290,
+        "w": 74,
+        "h": 18
+      },
+      "bbox_norm": {
+        "x": 0.671875,
+        "y": 0.805556,
+        "w": 0.115625,
+        "h": 0.05
+      },
+      "bbox_roi_norm": {
+        "x": 0.690972,
+        "y": 0.596154,
+        "w": 0.128472,
+        "h": 0.173077
+      },
+      "joined_from_hyphen": false
+    },
+    {
+      "reading_index": 13,
+      "line_index": 1,
+      "sentence_id": 1,
+      "raw_text": "strike!",
+      "clean_text": "strike",
+      "char_start": 44,
+      "char_end": 50,
+      "bbox_px": {
+        "x": 514,
+        "y": 290,
+        "w": 64,
+        "h": 14
+      },
+      "bbox_norm": {
+        "x": 0.803125,
+        "y": 0.805556,
+        "w": 0.1,
+        "h": 0.038889
+      },
+      "bbox_roi_norm": {
+        "x": 0.836806,
+        "y": 0.596154,
+        "w": 0.111111,
+        "h": 0.134615
+      },
+      "joined_from_hyphen": false
+    }
+  ],
+  "font_profile": "pixel",
+  "native_resolution": {
+    "w": 320,
+    "h": 180
+  },
+  "pixel_scale": 2,
+  "notes": "2x nearest-neighbor scaled 5x7 pixel font (14px glyph height); preprocessor should apply integer nearest-neighbor upscale"
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "description": "English syntactic & clause-pattern lexicon for Pure-Rust Mode B deterministic sentence-pattern breakdown (aligned with LexiGameSentenceAnalysis enums in lexigame-types).",
+  "subordinators": [
+    {"trigger": "if", "clause_type": "conditional", "semantic_role": "condition", "function_zh": "条件状语从句：如果/倘若", "priority": 10},
+    {"trigger": "unless", "clause_type": "conditional", "semantic_role": "negative_condition", "function_zh": "否定条件状语从句：除非/如果不", "priority": 10},
+    {"trigger": "provided", "clause_type": "conditional", "semantic_role": "condition", "function_zh": "条件状语从句：只要/倘若", "priority": 8},
+    {"trigger": "provided that", "clause_type": "conditional", "semantic_role": "condition", "function_zh": "条件状语从句：只要/在……条件下", "priority": 10},
+    {"trigger": "as long as", "clause_type": "conditional", "semantic_role": "condition", "function_zh": "条件状语从句：只要", "priority": 10},
+    {"trigger": "in case", "clause_type": "conditional", "semantic_role": "precaution", "function_zh": "条件/预防状语从句：以防万一", "priority": 10},
+    {"trigger": "lest", "clause_type": "adverbial", "semantic_role": "negative_purpose", "function_zh": "否定目的从句（常带虚拟语气）：唯恐/以免", "priority": 10, "implies_mood": "subjunctive"},
+    {"trigger": "although", "clause_type": "adverbial", "semantic_role": "concession", "function_zh": "让步状语从句：虽然/尽管", "priority": 10},
+    {"trigger": "though", "clause_type": "adverbial", "semantic_role": "concession", "function_zh": "让步状语从句：虽然/不过", "priority": 9},
+    {"trigger": "even though", "clause_type": "adverbial", "semantic_role": "concession", "function_zh": "让步状语从句：即使/纵然", "priority": 10},
+    {"trigger": "even if", "clause_type": "conditional", "semantic_role": "concessive_condition", "function_zh": "让步条件从句：即使/哪怕", "priority": 10},
+    {"trigger": "albeit", "clause_type": "adverbial", "semantic_role": "concession", "function_zh": "让步短语/从句：尽管/虽说", "priority": 9},
+    {"trigger": "whereas", "clause_type": "adverbial", "semantic_role": "contrast", "function_zh": "对比状语从句：然而/鉴于", "priority": 10},
+    {"trigger": "while", "clause_type": "adverbial", "semantic_role": "time_or_contrast", "function_zh": "时间或对比状语从句：当……时 / 然而", "priority": 9},
+    {"trigger": "whilst", "clause_type": "adverbial", "semantic_role": "time_or_contrast", "function_zh": "时间或对比从句（英式/书面）：当……时 / 然而", "priority": 9},
+    {"trigger": "because", "clause_type": "adverbial", "semantic_role": "cause", "function_zh": "原因状语从句：因为", "priority": 10},
+    {"trigger": "since", "clause_type": "adverbial", "semantic_role": "cause_or_time", "function_zh": "原因或时间状语从句：既然 / 自从……以来", "priority": 8},
+    {"trigger": "now that", "clause_type": "adverbial", "semantic_role": "cause", "function_zh": "原因状语从句：既然", "priority": 10},
+    {"trigger": "so that", "clause_type": "adverbial", "semantic_role": "purpose_or_result", "function_zh": "目的或结果状语从句：以便 / 以至于", "priority": 10},
+    {"trigger": "in order that", "clause_type": "adverbial", "semantic_role": "purpose", "function_zh": "目的状语从句：为了", "priority": 10},
+    {"trigger": "when", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：当……时候", "priority": 8},
+    {"trigger": "whenever", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：每当", "priority": 9},
+    {"trigger": "before", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：在……之前", "priority": 8},
+    {"trigger": "after", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：在……之后", "priority": 8},
+    {"trigger": "until", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：直到……为止", "priority": 9},
+    {"trigger": "till", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：直到……", "priority": 8},
+    {"trigger": "once", "clause_type": "adverbial", "semantic_role": "time_condition", "function_zh": "时间/条件状语从句：一旦……", "priority": 8},
+    {"trigger": "as soon as", "clause_type": "adverbial", "semantic_role": "time", "function_zh": "时间状语从句：一……就", "priority": 10},
+    {"trigger": "ere", "clause_type": "adverbial", "semantic_role": "time_archaic", "function_zh": "古风时间状语从句：在……之前（= before）", "priority": 9, "is_archaic": true},
+    {"trigger": "as if", "clause_type": "adverbial", "semantic_role": "manner_subjunctive", "function_zh": "方式状语从句（常接虚拟）：仿佛/好像", "priority": 10, "implies_mood": "subjunctive"},
+    {"trigger": "as though", "clause_type": "adverbial", "semantic_role": "manner_subjunctive", "function_zh": "方式状语从句（常接虚拟）：好像/似乎", "priority": 10, "implies_mood": "subjunctive"},
+    {"trigger": "whether", "clause_type": "noun", "semantic_role": "complementizer", "function_zh": "名词性从句引导词：是否/无论是否", "priority": 9},
+    {"trigger": "that", "clause_type": "noun", "semantic_role": "complementizer", "function_zh": "宾语/表语/同位语从句引导词", "priority": 6},
+    {"trigger": "whoever", "clause_type": "noun", "semantic_role": "free_relative", "function_zh": "名词性从句/让步从句：无论谁/凡是……的人", "priority": 9},
+    {"trigger": "whatever", "clause_type": "noun", "semantic_role": "free_relative", "function_zh": "名词性从句/让步从句：无论什么", "priority": 9}
+  ],
+  "relative_markers": [
+    {"trigger": "who", "clause_type": "relative", "antecedent": "person", "function_zh": "定语从句（指代人，作主语/宾语）"},
+    {"trigger": "whom", "clause_type": "relative", "antecedent": "person", "function_zh": "定语从句（指代人，作宾语）"},
+    {"trigger": "whose", "clause_type": "relative", "antecedent": "possessive", "function_zh": "定语从句（表所属“……的”）"},
+    {"trigger": "which", "clause_type": "relative", "antecedent": "thing_or_clause", "function_zh": "定语从句（指代物或前面整句）"},
+    {"trigger": "that", "clause_type": "relative", "antecedent": "person_or_thing", "function_zh": "限定性定语从句（指代先行词）"},
+    {"trigger": "where", "clause_type": "relative", "antecedent": "place", "function_zh": "关系副词定语从句（指代地点“在那里”）"},
+    {"trigger": "when", "clause_type": "relative", "antecedent": "time", "function_zh": "关系副词定语从句（指代时间“在彼时”）"},
+    {"trigger": "why", "clause_type": "relative", "antecedent": "reason", "function_zh": "关系副词定语从句（修饰 reason“为何”）"},
+    {"trigger": "wherein", "clause_type": "relative", "antecedent": "abstract_place", "function_zh": "书面/古风定语从句：在其中（= in which）"},
+    {"trigger": "whereby", "clause_type": "relative", "antecedent": "means", "function_zh": "书面定语从句：借此/凭借该方式（= by which）"},
+    {"trigger": "whereof", "clause_type": "relative", "antecedent": "topic", "function_zh": "古风/书面定语从句：关于其（= of which）"}
+  ],
+  "inversion_triggers": [
+    {
+      "id": "cond_inv_should",
+      "kind": "inversion",
+      "clause_type": "conditional",
+      "leading_tokens": ["should"],
+      "pattern_hint": "Should + Subject + Base Verb (clause-initial before comma)",
+      "requires_sentence_or_clause_initial": true,
+      "requires_not_question_mark": true,
+      "explanation_zh": "省略 if，将情态动词 should 提前构成倒装条件句（相当于 If ... should ...）。",
+      "example": "Should you seek Malenia's Blade, heed my warning."
+    },
+    {
+      "id": "cond_inv_were",
+      "kind": "inversion",
+      "clause_type": "conditional",
+      "leading_tokens": ["were"],
+      "pattern_hint": "Were + Subject + (to Verb | Noun/Adj)",
+      "requires_sentence_or_clause_initial": true,
+      "requires_not_question_mark": true,
+      "explanation_zh": "省略 if，将 were 提前构成对现在或将来假设的虚拟倒装条件句（相当于 If ... were ...）。",
+      "example": "Were it not for your shield, the blow would be fatal."
+    },
+    {
+      "id": "cond_inv_had",
+      "kind": "inversion",
+      "clause_type": "conditional",
+      "leading_tokens": ["had"],
+      "pattern_hint": "Had + Subject + (not) + Past Participle (VBN)",
+      "requires_sentence_or_clause_initial": true,
+      "requires_not_question_mark": true,
+      "explanation_zh": "省略 if，将 had 提前构成与过去事实相反的虚拟倒装条件句（相当于 If ... had ...）。",
+      "example": "Had he not forfeited his grace, the oath would have held."
+    },
+    {
+      "id": "neg_inv_seldom",
+      "kind": "inversion",
+      "clause_type": null,
+      "leading_tokens": ["seldom", "rarely", "never", "scarcely", "hardly", "barely", "little", "nowhere"],
+      "pattern_hint": "Negative/Restrictive Adverb + Auxiliary + Subject + Verb",
+      "requires_sentence_or_clause_initial": true,
+      "explanation_zh": "否定或半否定副词置于句首，引发主谓部分倒装以加强语气。",
+      "example": "Seldom have I witnessed such reckless valor."
+    },
+    {
+      "id": "neg_inv_multiword",
+      "kind": "inversion",
+      "clause_type": null,
+      "leading_tokens": ["not only", "no sooner", "only when", "only after", "only by", "only if", "by no means", "under no circumstances", "in no way", "on no account"],
+      "pattern_hint": "Negative/Only-Phrase + Auxiliary + Subject + Verb",
+      "requires_sentence_or_clause_initial": true,
+      "explanation_zh": "否定短语或 'Only + 状语' 置于句首引起部分倒装。",
+      "example": "No sooner had the gate sealed than the ambush began."
+    },
+    {
+      "id": "neg_inv_neither_nor",
+      "kind": "inversion",
+      "clause_type": null,
+      "leading_tokens": ["neither", "nor"],
+      "pattern_hint": "Neither/Nor + Auxiliary + Subject",
+      "requires_sentence_or_clause_initial": true,
+      "explanation_zh": "neither/nor 引导否定承接句，主语与助动词倒装（“……也不”）。",
+      "example": "The knight did not yield, nor did he beg for mercy."
+    }
+  ],
+  "conditional_and_fixed_frames": [
+    {"frame": "were it not for", "kind": "subjunctive", "clause_type": "conditional", "meaning_zh": "要不是……（虚拟条件倒装）", "skeleton": "Were it not for [NP], [S] would [V]"},
+    {"frame": "had it not been for", "kind": "subjunctive", "clause_type": "conditional", "meaning_zh": "当时要不是……（过去虚拟条件倒装）", "skeleton": "Had it not been for [NP], [S] would have [VBN]"},
+    {"frame": "but for", "kind": "subjunctive", "clause_type": "conditional", "meaning_zh": "要不是因为……（介词短语表虚拟条件）", "skeleton": "But for [NP], [S] would [V]"},
+    {"frame": "no sooner ... than", "kind": "inversion", "clause_type": "adverbial", "meaning_zh": "一……就……（刚……便……）", "skeleton": "No sooner had [S] [VBN] than [S] [VBD]"},
+    {"frame": "hardly ... when", "kind": "inversion", "clause_type": "adverbial", "meaning_zh": "刚……就……", "skeleton": "Hardly had [S] [VBN] when [S] [VBD]"},
+    {"frame": "scarcely ... when", "kind": "inversion", "clause_type": "adverbial", "meaning_zh": "几乎刚……就……", "skeleton": "Scarcely had [S] [VBN] when [S] [VBD]"},
+    {"frame": "not only ... but also", "kind": "fronting", "clause_type": "adverbial", "meaning_zh": "不仅……而且……", "skeleton": "Not only [Aux+S+V] but also [...]"},
+    {"frame": "the more ... the more", "kind": "fronting", "clause_type": "adverbial", "meaning_zh": "越……就越……", "skeleton": "The [Comp] [Clause1], the [Comp] [Clause2]"},
+    {"frame": "it is ... that", "kind": "cleft", "clause_type": "noun", "meaning_zh": "强调句型：正是……（才/做）", "skeleton": "It is/was [Focus] that/who [Clause]"},
+    {"frame": "what ... is", "kind": "cleft", "clause_type": "noun", "meaning_zh": "名词性主语从句/伪裂句：所……的正是……", "skeleton": "What [S+V] is/was [Complement]"}
+  ],
+  "passive_and_participial_markers": {
+    "passive_auxiliaries": ["be", "am", "is", "are", "was", "were", "been", "being", "get", "got", "gotten"],
+    "perfect_auxiliaries": ["have", "has", "had", "having"],
+    "modal_auxiliaries": ["will", "would", "shall", "should", "can", "could", "may", "might", "must", "ought", "shalt", "wilt", "shouldst", "wouldst", "canst", "couldst", "mayst", "mightst"],
+    "infinitive_markers": ["to", "in order to", "so as to"],
+    "participial_leads": [
+      {"pattern": "VBG", "clause_type": "participial", "construction": "none", "function_zh": "现在分词短语作伴随状语、方式状语或后置定语"},
+      {"pattern": "VBN", "clause_type": "participial", "construction": "passive_participle", "function_zh": "过去分词短语作被动状语、条件或后置定语（如 Beset by wraiths, ...）"},
+      {"pattern": "having + VBN", "clause_type": "participial", "construction": "none", "function_zh": "完成时现在分词短语，表示动作先于主句发生"},
+      {"pattern": "having been + VBN", "clause_type": "participial", "construction": "passive_participle", "function_zh": "完成被动分词短语，表示已被动完成某动作后"}
+    ]
+  },
+  "archaic_syntax_markers": {
+    "pronouns": ["thou", "thee", "thy", "thine", "ye"],
+    "archaic_auxiliaries": ["art", "wast", "wert", "hast", "hath", "hadst", "dost", "doth", "didst", "shalt", "wilt", "canst", "couldst", "shouldst", "wouldst", "mayst", "mightst"],
+    "archaic_verbal_suffixes": ["eth", "est", "st"],
+    "archaic_perfect_be_verbs": ["come", "gone", "fallen", "risen", "arisen", "become", "departed"],
+    "explanation_zh": "早期现代英语/古风奇幻语法标记（第二人称单数 thou/thee 及 -est/-eth 动词屈折）。"
+  },
+  "phrasal_verb_particles": {
+    "particles": [
+      "off", "out", "up", "down", "away", "back", "in", "on", "over", "through",
+      "aside", "forth", "around", "about", "apart", "along", "together", "under", "across", "by"
+    ],
+    "separable_window_max_tokens": 3,
+    "blocked_intervening_pos": ["PUNCT_SENT", "CONJ_SUB"],
+    "example": "ward [the creeping blight] off -> ward off"
+  },
+  "tense_aspect_templates": [
+    {"key": "present_simple", "tense": "present", "aspect": "simple", "explanation_zh": "一般现在时，陈述事实、规则提示或祈使命令。"},
+    {"key": "past_simple", "tense": "past", "aspect": "simple", "explanation_zh": "一般过去时，叙述已经发生的事件或动作。"},
+    {"key": "future_simple", "tense": "future", "aspect": "simple", "explanation_zh": "一般将来时，预告即将发生的结果或承诺。"},
+    {"key": "present_progressive", "tense": "present", "aspect": "progressive", "explanation_zh": "现在进行时，强调此刻正在持续进行的状态。"},
+    {"key": "past_progressive", "tense": "past", "aspect": "progressive", "explanation_zh": "过去进行时，表示过去某刻正在进行的背景动作。"},
+    {"key": "present_perfect", "tense": "present", "aspect": "perfect", "explanation_zh": "现在完成时，强调过去动作对当前产生的结果或影响。"},
+    {"key": "past_perfect", "tense": "past", "aspect": "perfect", "explanation_zh": "过去完成时（had done），表示“过去的过去”或倒装虚拟条件。"},
+    {"key": "modal_perfect", "tense": "past", "aspect": "perfect", "explanation_zh": "情态完成式（would/could/should + have done），常用于反事实虚拟推断或遗憾。"}
+  ]
+}

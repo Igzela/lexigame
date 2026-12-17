@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "description": "LexiGame Zipf frequency scale thresholds, BNC/COCA band mapping, CEFR IRT priors, and 24-item stratified cold-start diagnostic probe.",
+  "zipf_scale_reference": {
+    "formula": "Zipf(w) = log10(freq_per_billion) = log10(freq_per_million) + 3",
+    "citation": "van Heuven et al. (2014), SUBTLEX-UK; Brysbaert & New (2009), SUBTLEX-US; Nation (2006) Lexical Coverage",
+    "bands": [
+      {
+        "band_id": "ultra_high_core",
+        "min_zipf": 5.0,
+        "max_zipf": 7.6,
+        "bnc_rank_range": [1, 1000],
+        "cefr": "A1-A2",
+        "description": "Ultra-high-frequency core & function words (>= 100 per million; BNC/COCA 1k)"
+      },
+      {
+        "band_id": "high_freq_general",
+        "min_zipf": 4.0,
+        "max_zipf": 4.999,
+        "bnc_rank_range": [1001, 3000],
+        "cefr": "A2-B1",
+        "description": "High-frequency general vocabulary (10-100 per million; Oxford 3000 / 1k-3k)"
+      },
+      {
+        "band_id": "mid_freq_growth",
+        "min_zipf": 3.0,
+        "max_zipf": 3.999,
+        "bnc_rank_range": [3001, 9000],
+        "cefr": "B2-C1",
+        "description": "Mid-frequency growth band (1-10 per million; Oxford 5000 / 4k-9k; primary i+1 band)"
+      },
+      {
+        "band_id": "low_freq_literary",
+        "min_zipf": 1.5,
+        "max_zipf": 2.999,
+        "bnc_rank_range": [9001, 25000],
+        "cefr": "C1-C2",
+        "description": "Low-frequency literary, archaic, and domain-specific vocabulary (< 1 per million)"
+      },
+      {
+        "band_id": "ultra_rare_or_oov",
+        "min_zipf": 0.0,
+        "max_zipf": 1.499,
+        "bnc_rank_range": [25001, 999999],
+        "cefr": "C2+",
+        "description": "Ultra-rare technical/archaic words or lore-filter candidate OOVs"
+      }
+    ]
+  },
+  "irt_calibration": {
+    "logistic_slope_alpha": 2.2,
+    "theta_bounds": [1.5, 6.5],
+    "sigma_bounds": [0.15, 1.5],
+    "unknown_candidate_threshold": 0.55,
+    "coverage_targets": {
+      "spoken_dialogue_min": 0.95,
+      "spoken_dialogue_opt": 0.98,
+      "written_codex_min": 0.95,
+      "written_codex_opt": 0.98,
+      "short_line_i_plus_1_min_cov": 0.85,
+      "long_paragraph_i_plus_1_min_cov": 0.94
+    },
+    "cefr_priors": [
+      {"cefr": "A2", "theta_zipf": 4.8, "sigma_init": 0.85, "approx_vocab_families": 1500},
+      {"cefr": "B1", "theta_zipf": 4.2, "sigma_init": 0.85, "approx_vocab_families": 3000},
+      {"cefr": "B2", "theta_zipf": 3.7, "sigma_init": 0.85, "approx_vocab_families": 5000},
+      {"cefr": "C1", "theta_zipf": 3.1, "sigma_init": 0.85, "approx_vocab_families": 8000},
+      {"cefr": "C2", "theta_zipf": 2.5, "sigma_init": 0.85, "approx_vocab_families": 12000}
+    ]
+  },
+  "cold_start_diagnostic_probe": {
+    "description": "24-item stratified Yes/No vocabulary probe across 6 Zipf strata plus 2 plausible English-like non-word foils to calibrate false-claim bias.",
+    "strata": [
+      {"target_zipf": 5.0, "words": ["remember", "between", "strong", "protect"]},
+      {"target_zipf": 4.4, "words": ["ancient", "escape", "promise", "weapon"]},
+      {"target_zipf": 3.9, "words": ["betray", "endure", "surrender", "reluctant"]},
+      {"target_zipf": 3.4, "words": ["heed", "omen", "stamina", "slay"]},
+      {"target_zipf": 2.9, "words": ["thwart", "beseech", "citadel", "forfeit"]},
+      {"target_zipf": 2.4, "words": ["usurp", "forbear", "sepulcher", "obsequious"]}
+    ],
+    "nonword_foils": [
+      {"word": "brantle", "is_foil": true},
+      {"word": "dravenish", "is_foil": true}
+    ]
+  }
+}

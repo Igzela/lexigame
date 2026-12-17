@@ -1,0 +1,45 @@
+{
+  "sequence_id": "typewriter_seq",
+  "source_mode": "subtitle_watch",
+  "roi_norm": {
+    "x": 0.140625,
+    "y": 0.75,
+    "w": 0.71875,
+    "h": 0.163889
+  },
+  "frames": [
+    {
+      "fixture_id": "typewriter_seq_01",
+      "timestamp_ms": 1000,
+      "text": "The ancient dragon"
+    },
+    {
+      "fixture_id": "typewriter_seq_02",
+      "timestamp_ms": 1180,
+      "text": "The ancient dragon awakens"
+    },
+    {
+      "fixture_id": "typewriter_seq_03",
+      "timestamp_ms": 1360,
+      "text": "The ancient dragon awakens from its slumber."
+    }
+  ],
+  "transitions": {
+    "01_to_02": {
+      "delta_edge": 0.193255,
+      "dhash_hamming": 5,
+      "prefix_of_prev_ratio": 1.0,
+      "len_growth_ratio": 0.6923
+    },
+    "02_to_03": {
+      "delta_edge": 0.271947,
+      "dhash_hamming": 5,
+      "prefix_of_prev_ratio": 1.0,
+      "len_growth_ratio": 0.5909
+    },
+    "03_jitter_control": {
+      "delta_edge": 0.001949,
+      "dhash_hamming": 0
+    }
+  }
+}

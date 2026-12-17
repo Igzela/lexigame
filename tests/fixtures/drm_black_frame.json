@@ -1,0 +1,28 @@
+{
+  "fixture_id": "drm_black_frame",
+  "image_file": "drm_black_frame.png",
+  "image_dimensions": {
+    "w": 1280,
+    "h": 720
+  },
+  "source_mode": "subtitle_watch",
+  "roi_px": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  "roi_norm": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+  },
+  "text": "",
+  "sentences": [],
+  "words": [],
+  "is_black_frame": true,
+  "expected_capture_status": "drm_black_frame",
+  "luma_mean": 1.0002,
+  "luma_stddev": 0.6085
+}
