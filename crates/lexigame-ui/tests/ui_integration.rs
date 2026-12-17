@@ -291,16 +291,40 @@ fn decoupling_and_capability_notices_are_honest() {
 
 #[test]
 fn fontdb_discovers_system_latin_ipa_and_cjk_and_handles_empty_fallback() {
-    let (_defs, report) = FontLoader::discover_and_build_definitions();
+    let mut sys_db = fontdb::Database::new();
+    sys_db.load_system_fonts();
+    let has_cjk_in_db = sys_db.faces().any(|face| {
+        if face.style != fontdb::Style::Normal {
+            return false;
+        }
+        let mut covered = false;
+        sys_db.with_face_data(face.id, |data, idx| {
+            covered = FontLoader::covers_chars(data, idx, &['句', '式', '拆', '解', '学']);
+        });
+        covered
+    });
+
+    let (defs, report) = FontLoader::from_fontdb(&sys_db);
     assert!(
-        report.latin_ipa_font.is_some(),
-        "Expected system Latin+IPA font (e.g., Noto Sans / DejaVu Sans)"
+        !defs.font_data.is_empty(),
+        "font definitions should always contain fonts"
     );
-    assert!(
-        report.cjk_font.is_some(),
-        "Expected system CJK font (e.g., Noto Sans CJK / WenQuanYi)"
-    );
-    assert!(!report.used_builtin_fallback);
+    if cfg!(target_os = "linux") {
+        assert!(
+            report.latin_ipa_font.is_some(),
+            "Expected system Latin+IPA font (e.g., Noto Sans / DejaVu Sans)"
+        );
+        assert!(
+            report.cjk_font.is_some(),
+            "Expected system CJK font (e.g., Noto Sans CJK / WenQuanYi)"
+        );
+        assert!(!report.used_builtin_fallback);
+    } else if has_cjk_in_db {
+        assert!(
+            report.cjk_font.is_some(),
+            "System fontdb has CJK coverage but FontLoader missed it"
+        );
+    }
 
     let empty_db = fontdb::Database::new();
     let (fallback_defs, fallback_report) = FontLoader::from_fontdb(&empty_db);

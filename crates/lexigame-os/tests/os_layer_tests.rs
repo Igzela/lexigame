@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+#[cfg(unix)]
 use std::time::Duration;
 
 use lexigame_os::audio::{
@@ -12,6 +13,7 @@ use lexigame_os::capabilities::{
     parse_gnome_shell_major, select_capture_route, select_hotkey_route, CaptureRoute, HotkeyRoute,
     RuntimeEnvironmentProbe,
 };
+#[cfg(unix)]
 use lexigame_os::ipc::{
     decode_ctl_action, decode_ctl_command, encode_ctl_action, encode_ctl_command, CtlCommand,
 };
@@ -29,11 +31,13 @@ use lexigame_os::pixel::{
     apply_self_exclusion_mask, crop_bgra8, hdr_fp16_scrgb_to_bgra8, r10g10b10a2_to_bgra8,
     rect_intersection, rgba8_to_premultiplied_argb8888, rgba8_to_softbuffer_u32,
 };
+#[cfg(unix)]
+use lexigame_os::HotkeyAction;
 use lexigame_os::{
     create_capture_backend, create_hotkey_router, create_overlay, stub_capabilities, AudioSink,
     CaptureBackend, CaptureFrame, DockEdge, DockState, HeadlessCaptureBackend, HeadlessOverlay,
-    HotkeyAction, NormalizedRect, OverlayConfig, OverlayInputEvent, OverlayMode, PlatformOverlay,
-    ScreenRectPx, SessionType, SourceMode, APP_ID,
+    NormalizedRect, OverlayConfig, OverlayInputEvent, OverlayMode, PlatformOverlay, ScreenRectPx,
+    SessionType, SourceMode, APP_ID,
 };
 use parking_lot::Mutex;
 

@@ -574,8 +574,11 @@ fn synthesize_winrt_wav(text: &str, speech_rate: f64, requested_voice: &str) -> 
             let count = voices.Size().unwrap_or(0);
             for i in 0..count {
                 if let Ok(v) = voices.GetAt(i) {
-                    let id_str = v.Id().map(|s| s.to_string()).unwrap_or_default();
-                    let name_str = v.DisplayName().map(|s| s.to_string()).unwrap_or_default();
+                    let id_str = v.Id().map(|s| s.to_string_lossy()).unwrap_or_default();
+                    let name_str = v
+                        .DisplayName()
+                        .map(|s| s.to_string_lossy())
+                        .unwrap_or_default();
                     if id_str == requested_voice || name_str.eq_ignore_ascii_case(requested_voice) {
                         let _ = synth.SetVoice(&v);
                         break;
